@@ -1163,10 +1163,10 @@ route(true);
 $('#year').textContent = new Date().getFullYear();
 
 // ---------- FORM ----------
-// Enquiries are delivered by FormSubmit (formsubmit.co) straight to the inbox below.
-// The very first submission sends an "Activate" email to that inbox; click it once.
+// Enquiries are delivered by FormSubmit (formsubmit.co) to digital@eagantech.in.
+// The alias below stands for that address (it keeps the email out of the form endpoint).
 const TO = 'digital@eagantech.in';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/21e2d96d54b28ffe9761f340b5b81eb3';
 const form = $('#enquiry'), status = $('#status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
