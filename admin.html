@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Careers admin | Eagan Tech Systems</title>
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M40 7H15L6 16v17l9 8h25M16 16h20M16 24h15M16 32h20' stroke='%2355e3d0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='7' r='4' fill='%2355e3d0'/%3E%3Ccircle cx='40' cy='41' r='4' fill='%2355e3d0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f;--bg2:#0a1020;--line:#ffffff14;--line2:#ffffff24;
+  --text:#e9f1f7;--muted:#93a6ba;--dim:#64788d;--teal:#28dfc2;--blue:#6fb8ff;--red:#ff9b9b;
+  --grad:linear-gradient(100deg,#28dfc2 0%,#6fb8ff 55%,#8b7bff 100%);
+  --ease:cubic-bezier(.2,.8,.2,1);--display:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% -10%,#28dfc21c,transparent 45%),radial-gradient(circle at 0% 110%,#6fb8ff14,transparent 40%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#05080fcc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font:700 16px var(--display);letter-spacing:.04em}
+.brand small{display:block;font:500 10px var(--mono);letter-spacing:.18em;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:background .25s,box-shadow .25s,opacity .25s;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-primary{background:var(--grad);color:#04121a;box-shadow:0 10px 30px -12px #28dfc2aa}
+.btn-ghost{background:#ffffff0a;border:1px solid var(--line2);color:var(--text)}
+.btn-ghost:hover{background:#ffffff14}
+.btn-sm{padding:7px 13px;font-size:13px}
+.btn-danger{background:#ff6b6b1a;border:1px solid #ff6b6b55;color:var(--red)}
+.panel{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(160deg,#0f1a30,#080e1c);padding:30px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)}
+.status{font-size:13px;color:var(--muted);min-height:1.4em;margin:0}
+.status.err{color:var(--red)}.status.ok{color:var(--teal)}
+/* login */
+#login{max-width:420px;margin:12vh auto 40px}
+#login h1{font-size:30px;margin:12px 0 6px}
+#login form{display:grid;gap:16px;margin-top:24px}
+/* fields */
+.field{display:grid;gap:6px}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#05080f99;outline:0;transition:border-color .25s,box-shadow .25s}
+.field select option{background:#0d1528}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px #28dfc21c}
+.field textarea{resize:vertical;min-height:90px}
+.field .hint{font-size:12px;color:var(--dim)}
+input[type=date]{color-scheme:dark}
+/* dashboard */
+#app{padding:40px 0 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.top h1{font-size:clamp(26px,3vw,36px);margin-top:10px}
+.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#ffffff05;width:max-content;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--muted);cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{background:#28dfc21c;color:var(--teal)}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#0a1222}
+.row h3{font-size:18px;margin-bottom:4px}
+.row .meta{font:12px var(--mono);color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 16px}
+.badge{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.badge.open{background:#28dfc21f;color:var(--teal)}
+.badge.closed{background:#ffffff12;color:var(--muted)}
+.badge.expired{background:#ffb02e1f;color:#ffc66b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.empty{border:1px dashed var(--line2);border-radius:16px;padding:34px;text-align:center;color:var(--muted)}
+#editor{margin-bottom:26px}
+#editor h2{font-size:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid .full{grid-column:1/-1}.grid .two{grid-column:span 2}
+.ed-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.app-row .who{font-weight:600}
+.app-row .msg{color:var(--muted);font-size:13px;margin-top:6px;white-space:pre-wrap;max-height:4.8em;overflow:hidden}
+.app-row .files{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.grid .two{grid-column:auto}.row{grid-template-columns:1fr}.actions{justify-content:flex-start}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none"><path d="M40 7H15L6 16v17l9 8h25M16 16h20M16 24h15M16 32h20" stroke="#55e3d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="7" r="4" fill="#55e3d0"/><circle cx="40" cy="41" r="4" fill="#55e3d0"/></svg><span>EAGAN TECH<small>CAREERS ADMIN</small></span></a>
+  <div style="display:flex;gap:8px"><a class="btn btn-ghost btn-sm" href="/#careers" target="_blank" rel="noopener">View Careers page ↗</a><button class="btn btn-ghost btn-sm" id="signout" hidden>Sign out</button></div>
+</div></header>
+
+<main class="wrap">
+  <section id="login" class="panel" hidden>
+    <div class="eyebrow">Admin access</div>
+    <h1>Sign in</h1>
+    <p class="muted" style="margin:0">Post, edit and close job openings on eagantech.in.</p>
+    <form id="loginForm">
+      <div class="field"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="status" id="loginStatus" role="status"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top">
+      <div><div class="eyebrow">Careers admin</div><h1>Job openings</h1></div>
+      <button class="btn btn-primary" id="newJob">+ Post a new job</button>
+    </div>
+
+    <form id="editor" class="panel" hidden novalidate>
+      <h2 id="edTitle">New job</h2>
+      <div class="grid">
+        <div class="field two"><label for="j-title">Job title *</label><input id="j-title" name="title" maxlength="120" required placeholder="e.g. Full Stack Developer"></div>
+        <div class="field"><label for="j-status">Status</label><select id="j-status" name="status"><option value="open">Open (shown on website)</option><option value="closed">Closed (hidden)</option></select></div>
+        <div class="field"><label for="j-dept">Department</label><input id="j-dept" name="department" maxlength="80" placeholder="e.g. Engineering"></div>
+        <div class="field"><label for="j-loc">Location</label><input id="j-loc" name="location" maxlength="120" placeholder="e.g. Namakkal, Tamil Nadu"></div>
+        <div class="field"><label for="j-type">Employment type</label><select id="j-type" name="type"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Freelance</option></select></div>
+        <div class="field"><label for="j-mode">Work mode</label><select id="j-mode" name="mode"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+        <div class="field"><label for="j-exp">Experience</label><input id="j-exp" name="experience" maxlength="80" placeholder="e.g. 2–4 years"></div>
+        <div class="field"><label for="j-sal">Salary (optional)</label><input id="j-sal" name="salary" maxlength="120" placeholder="e.g. ₹4–6 LPA"></div>
+        <div class="field"><label for="j-closes">Apply by (optional)</label><input id="j-closes" name="closes" type="date"><span class="hint">The job hides itself after this date.</span></div>
+        <div class="field full"><label for="j-sum">Short summary</label><textarea id="j-sum" name="summary" maxlength="400" style="min-height:70px" placeholder="One or two sentences shown on the job card."></textarea></div>
+        <div class="field full"><label for="j-desc">Full description</label><textarea id="j-desc" name="description" maxlength="8000" style="min-height:240px" placeholder="Responsibilities:&#10;- Build and maintain web applications&#10;- Work with clients on requirements&#10;&#10;Requirements:&#10;- 2+ years with React or Node.js"></textarea><span class="hint">Start a line with “-” for a bullet point. A short line ending in “:” becomes a heading.</span></div>
+      </div>
+      <div class="ed-actions"><button class="btn btn-primary" type="submit" id="saveBtn">Save job</button><button class="btn btn-ghost" type="button" id="cancelEd">Cancel</button><p class="status" id="edStatus" role="status"></p></div>
+    </form>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="jobs">Job openings</button>
+      <button role="tab" aria-selected="false" data-tab="apps">Applications</button>
+    </div>
+    <p class="status" id="listStatus" role="status"></p>
+    <div class="list" id="jobs"></div>
+    <div class="list" id="apps" hidden></div>
+  </section>
+</main>
+
+<script>
+(() => {
+'use strict';
+// Same Google Apps Script web app link as CAREERS_API in index.html.
+const API = '';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+const KEY = 'eaganAdminToken';
+let token = sessionStorage.getItem(KEY) || '', jobs = [], editing = null;
+
+const setStatus = (el, msg, cls) => { el.className = 'status' + (cls ? ' ' + cls : ''); el.textContent = msg || ''; };
+async function call(action, data = {}) {
+  if (!API) throw Error('The careers system is not connected yet.');
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify({ action, token, ...data }) });
+  const j = await r.json();
+  if (!j.ok) { if (j.auth) signedOut(j.error); throw Error(j.error || 'Something went wrong.'); }
+  return j;
+}
+function signedOut(msg) {
+  token = ''; sessionStorage.removeItem(KEY);
+  $('#app').hidden = true; $('#signout').hidden = true; $('#login').hidden = false;
+  setStatus($('#loginStatus'), msg || '', msg ? 'err' : '');
+  $('#pw').focus();
+}
+function signedIn() {
+  $('#login').hidden = true; $('#app').hidden = false; $('#signout').hidden = false;
+  loadJobs();
+}
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('button', e.target), st = $('#loginStatus');
+  btn.disabled = true; setStatus(st, 'Checking…');
+  try {
+    const j = await call('login', { password: $('#pw').value });
+    token = j.token; sessionStorage.setItem(KEY, token); $('#pw').value = ''; setStatus(st, '');
+    signedIn();
+  } catch (err) { setStatus(st, err.message, 'err'); }
+  btn.disabled = false;
+});
+$('#signout').addEventListener('click', () => { call('logout').catch(() => {}); signedOut(); });
+
+// ---------- jobs ----------
+const today = () => new Date().toISOString().slice(0, 10);
+const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+async function loadJobs() {
+  const st = $('#listStatus'); setStatus(st, 'Loading…');
+  try { jobs = (await call('listJobs')).jobs || []; setStatus(st, ''); renderJobs(); }
+  catch (err) { setStatus(st, err.message, 'err'); }
+}
+function renderJobs() {
+  const host = $('#jobs');
+  if (!jobs.length) { host.innerHTML = '<div class="empty">No jobs yet. Click <b>+ Post a new job</b> to add your first opening. Until then the Careers page shows “No openings right now”.</div>'; return; }
+  host.innerHTML = jobs.map(j => {
+    const expired = j.status === 'open' && j.closes && j.closes < today();
+    const badge = expired ? '<span class="badge expired">Past apply-by date</span>' : `<span class="badge ${j.status === 'open' ? 'open' : 'closed'}">${j.status === 'open' ? 'Live' : 'Closed'}</span>`;
+    const meta = [j.department, j.location, j.type, j.mode, j.posted && 'Posted ' + fmt(j.posted), j.closes && 'Apply by ' + fmt(j.closes)].filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('');
+    return `<div class="row" data-id="${esc(j.id)}"><div><h3>${esc(j.title)}${badge}</h3><div class="meta">${meta}</div></div>
+      <div class="actions"><button class="btn btn-ghost btn-sm" data-act="edit">Edit</button>
+      <button class="btn btn-ghost btn-sm" data-act="toggle">${j.status === 'open' ? 'Close job' : 'Reopen'}</button>
+      <button class="btn btn-danger btn-sm" data-act="delete">Delete</button></div></div>`;
+  }).join('');
+}
+$('#jobs').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('.row').dataset.id, job = jobs.find(j => j.id === id), st = $('#listStatus');
+  if (!job) return;
+  if (b.dataset.act === 'edit') return openEditor(job);
+  if (b.dataset.act === 'delete' && !b.dataset.sure) {
+    b.dataset.sure = '1'; b.textContent = 'Click again to delete';
+    setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Delete'; } }, 4000);
+    return;
+  }
+  $$('#jobs button').forEach(x => x.disabled = true);
+  try {
+    if (b.dataset.act === 'toggle') {
+      await call('saveJob', { job: { ...job, status: job.status === 'open' ? 'closed' : 'open' } });
+      setStatus(st, `“${job.title}” is now ${job.status === 'open' ? 'closed and hidden from the website' : 'live on the website'}.`, 'ok');
+    } else {
+      await call('deleteJob', { id });
+      setStatus(st, `“${job.title}” was deleted.`, 'ok');
+    }
+    const keep = st.textContent; await loadJobs(); setStatus(st, keep, 'ok');
+  } catch (err) { setStatus(st, err.message, 'err'); renderJobs(); }
+});
+
+const ed = $('#editor'), FIELDS = ['title', 'status', 'department', 'location', 'type', 'mode', 'experience', 'salary', 'closes', 'summary', 'description'];
+function openEditor(job) {
+  editing = job || null;
+  ed.reset();
+  $('#edTitle').textContent = job ? 'Edit job' : 'New job';
+  if (job) FIELDS.forEach(k => { const el = ed.elements[k]; if (el && job[k] != null && job[k] !== '') el.value = job[k]; });
+  setStatus($('#edStatus'), '');
+  ed.hidden = false; ed.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#j-title').focus({ preventScroll: true });
+}
+$('#newJob').addEventListener('click', () => openEditor(null));
+$('#cancelEd').addEventListener('click', () => { ed.hidden = true; editing = null; });
+ed.addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = $('#edStatus');
+  if (!ed.checkValidity()) { ed.reportValidity(); setStatus(st, 'Please give the job a title.', 'err'); return; }
+  const job = {}; FIELDS.forEach(k => job[k] = ed.elements[k].value.trim());
+  if (editing) job.id = editing.id;
+  const btn = $('#saveBtn'); btn.disabled = true; setStatus(st, 'Saving…');
+  try {
+    await call('saveJob', { job });
+    ed.hidden = true; editing = null;
+    await loadJobs();
+    setStatus($('#listStatus'), `Saved “${job.title}”. ${job.status === 'open' ? 'It is live on the Careers page (allow up to 5 minutes).' : 'It is hidden from the website.'}`, 'ok');
+  } catch (err) { setStatus(st, err.message, 'err'); }
+  btn.disabled = false;
+});
+
+// ---------- applications ----------
+$$('.tabs button').forEach(t => t.addEventListener('click', () => {
+  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+  const apps = t.dataset.tab === 'apps';
+  $('#jobs').hidden = apps; $('#apps').hidden = !apps; setStatus($('#listStatus'), '');
+  if (apps) loadApps(); else loadJobs();
+}));
+async function loadApps() {
+  const st = $('#listStatus'), host = $('#apps'); setStatus(st, 'Loading…');
+  try {
+    const list = (await call('listApplications')).applications || [];
+    setStatus(st, list.length ? `Latest ${list.length} application${list.length > 1 ? 's' : ''}. Each one was also emailed to digital@eagantech.in with the files attached.` : '');
+    host.innerHTML = list.length ? list.map(a => {
+      const files = [['CV', a['CV']], ['Cover letter', a['Cover letter']], ['Drive folder', a['Folder']]].filter(f => safeUrl(f[1]))
+        .map(f => `<a class="btn btn-ghost btn-sm" href="${esc(safeUrl(f[1]))}" target="_blank" rel="noopener">${f[0]} ↗</a>`).join('');
+      const link = safeUrl(a['Profile link']);
+      return `<div class="row app-row"><div><div class="who">${esc(a['Name'])} <span class="muted" style="font-weight:400">for</span> ${esc(a['Position'])}</div>
+        <div class="meta"><span>${esc(a['Received'])}</span><a href="mailto:${esc(a['Email'])}">${esc(a['Email'])}</a><span>${esc(a['Phone'])}</span>${a['Location'] ? `<span>${esc(a['Location'])}</span>` : ''}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Profile ↗</a>` : ''}</div>
+        ${a['Message'] ? `<div class="msg">${esc(a['Message'])}</div>` : ''}</div><div class="files">${files}</div></div>`;
+    }).join('') : '<div class="empty">No applications yet.</div>';
+  } catch (err) { setStatus(st, err.message, 'err'); }
+}
+
+if (token) signedIn(); else signedOut();
+})();
+</script>
+</body>
+</html>

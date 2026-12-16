@@ -317,6 +317,51 @@ form .full{grid-column:1/-1}
 #status{font-size:13px;color:var(--muted);margin:0}
 form .btn{justify-self:start}
 
+/* careers */
+#careers{padding-bottom:40px}
+.jobs{display:grid;gap:16px;margin-top:46px}
+.job{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#0e172b,#0a1222);transition:border-color .3s}
+.job:hover,.job.open{border-color:#28dfc255}
+.job-head{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:26px 30px}
+.job-head h3{margin:0 0 10px;font-size:clamp(20px,2vw,26px)}
+.job-head p{margin:12px 0 0;color:var(--muted);font-size:15px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:12px/1 var(--mono);letter-spacing:.04em;color:var(--muted);border:1px solid var(--line2);padding:7px 11px;border-radius:999px;background:#ffffff06}
+.chips span.hl{color:var(--teal);border-color:#28dfc244;background:#28dfc210}
+.job-toggle{white-space:nowrap}
+.job-toggle .arr{transition:transform .3s var(--ease)}
+.job.open .job-toggle .arr{transform:rotate(90deg)}
+.job-body{padding:0 30px 30px;border-top:1px solid var(--line)}
+.job-body .desc{color:var(--muted);font-size:15px;max-width:820px;padding-top:22px}
+.job-body .desc h4{color:var(--text);font-size:16px;margin:20px 0 8px}
+.job-body .desc p{margin:0 0 12px}
+.job-body .desc ul{margin:0 0 14px;padding-left:20px}
+.job-body .desc li{margin:6px 0}
+.job-body .desc li::marker{color:var(--teal)}
+.job-meta{display:flex;flex-wrap:wrap;gap:22px;color:var(--dim);font:12px var(--mono);margin:14px 0 22px}
+.job-empty{border:1px dashed var(--line2);border-radius:var(--radius);padding:40px 30px;text-align:center;color:var(--muted)}
+.job-empty h3{color:var(--text);margin:0 0 8px;font-size:22px}
+.job-empty p{margin:0 auto;max-width:560px}
+.job-empty .btn{margin-top:22px}
+.apply-sec{padding-top:70px}
+.apply-notes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:var(--muted)}
+.apply-notes li{display:flex;gap:12px;align-items:center}
+.apply-notes li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none}
+.drop{position:relative;display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;border:1px dashed var(--line2);background:#05080f99;cursor:pointer;transition:border-color .3s,background .3s;min-width:0}
+.drop:hover,.drop:focus-within{border-color:var(--teal);background:#28dfc20a}
+.drop.has{border-style:solid;border-color:#28dfc266}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#28dfc214;border:1px solid #28dfc233;color:var(--teal);font-size:18px;flex:none}
+.drop b{display:block;font-size:14px}
+.drop small{display:block;color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.drop>span:last-child{min-width:0}
+.drop.has small{color:var(--teal)}
+.drop-hint{margin:-6px 0 0;font-size:12px;color:var(--dim)}
+.form-status{font-size:13px;color:var(--muted);margin:0}
+.form-status.ok{color:var(--teal)}
+.form-status.err{color:#ff9b9b}
+@media(max-width:700px){.job-head{grid-template-columns:1fr;padding:22px}.job-body{padding:0 22px 24px}.job-toggle{justify-self:start}}
+
 /* footer */
 footer{border-top:1px solid var(--line);padding:70px 0 34px;overflow:hidden}
 .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
@@ -472,6 +517,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 34px;overflow:hidden}
       <a href="#about">About</a>
       <a href="#leadership">Leadership</a>
       <a href="#team">Team</a>
+      <a href="#careers">Careers</a>
       <a class="btn btn-primary" href="#contact">Let's talk <span class="arr">↗</span></a>
     </div>
   </nav>
@@ -723,6 +769,48 @@ footer{border-top:1px solid var(--line);padding:70px 0 34px;overflow:hidden}
   </div>
 </section>
 
+</div>
+
+<div class="page" data-page="careers">
+<!-- CAREERS -->
+<section id="careers">
+  <div class="wrap">
+    <div class="eyebrow">Careers</div>
+    <h2 class="title split-words">Build what's next with Eagan Tech.</h2>
+    <p class="lead rv">We are a growing team of engineers and designers building software, websites and platforms for businesses worldwide. See our current openings below and apply in a couple of minutes.</p>
+    <div class="jobs" id="jobList" aria-live="polite"><div class="job-empty"><p>Loading current openings…</p></div></div>
+  </div>
+</section>
+<section id="apply" class="apply-sec">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Apply</div>
+      <h2 class="title">Send us your application.</h2>
+      <p class="lead">Attach your CV, your cover letter, or both. Tell us why you're interested and anything else you'd like us to know.</p>
+      <ul class="apply-notes">
+        <li>PDF or Word files, up to 5 MB each</li>
+        <li>Your application goes straight to our hiring team</li>
+        <li>We reply to shortlisted candidates by email or phone</li>
+      </ul>
+    </div>
+    <form id="applyForm" novalidate>
+      <div class="field full sel"><select id="a-pos" name="position" required><option value="General application">General application</option></select><label for="a-pos">Position *</label></div>
+      <div class="field"><input id="a-name" name="name" autocomplete="name" maxlength="120" placeholder=" " required><label for="a-name">Full name *</label></div>
+      <div class="field"><input id="a-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required><label for="a-email">Email *</label></div>
+      <div class="field"><input id="a-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder=" " required><label for="a-phone">Phone / WhatsApp *</label></div>
+      <div class="field"><input id="a-loc" name="location" autocomplete="address-level2" maxlength="120" placeholder=" "><label for="a-loc">Current location</label></div>
+      <div class="field full"><input id="a-link" name="link" type="url" maxlength="300" placeholder=" "><label for="a-link">LinkedIn or portfolio link</label></div>
+      <label class="drop" for="a-cv"><input id="a-cv" name="cv" type="file" accept=".pdf,.doc,.docx"><span class="drop-ico" aria-hidden="true">↥</span><span><b>Upload CV</b><small data-empty="PDF or Word, up to 5 MB">PDF or Word, up to 5 MB</small></span></label>
+      <label class="drop" for="a-cover"><input id="a-cover" name="cover" type="file" accept=".pdf,.doc,.docx"><span class="drop-ico" aria-hidden="true">↥</span><span><b>Upload cover letter</b><small data-empty="PDF or Word, up to 5 MB">PDF or Word, up to 5 MB</small></span></label>
+      <p class="full drop-hint">Attach at least one: your CV or your cover letter.</p>
+      <div class="field full"><textarea id="a-msg" name="message" maxlength="5000" placeholder=" "></textarea><label for="a-msg">Reason for interest / message</label></div>
+      <label class="consent full"><input type="checkbox" name="consent" value="yes" required> I agree that Eagan Tech may store my application and contact me about job openings.</label>
+      <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary full" type="submit">Submit application <span class="arr">↗</span></button>
+      <p id="applyStatus" class="full form-status" role="status"></p>
+    </form>
+  </div>
+</section>
 </div>
 
 <div class="page" data-page="contact">
@@ -1130,7 +1218,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 // ---------- PAGES (hash router) ----------
 const PAGES = [
   ['home','Home'],['services','Services'],['solutions','Industry solutions'],['work','Fidentra OS'],
-  ['about','About'],['leadership','Leadership'],['team','Our team'],['contact','Contact']
+  ['about','About'],['leadership','Leadership'],['team','Our team'],['careers','Careers'],['contact','Contact']
 ];
 const pageEls = $$('.page'), ctaBand = $('#ctaBand'), nextNav = $('#nextNav');
 let curPage = null;
@@ -1188,6 +1276,108 @@ form.addEventListener('submit', async e => {
     console.warn('Enquiry not sent:', err && err.message);
     const why = err && err.message ? ' (' + String(err.message).replace(/[<>&]/g, '').slice(0, 160) + ')' : '';
     status.innerHTML = 'Sorry, we could not send your enquiry just now' + why + '. Your entries have been kept. Please try again, or email <a href="mailto:' + TO + '" style="color:var(--teal)">' + TO + '</a>.';
+  }
+  btn.disabled = false;
+});
+
+// ---------- CAREERS ----------
+// Jobs and applications are handled by the Eagan Tech Careers Google Apps Script
+// (careers/careers-backend.gs in this repo). It saves CVs to a private Google Drive
+// folder and emails each application, with the files attached, to digital@eagantech.in.
+const CAREERS_API = '';
+const jobList = $('#jobList'), posSel = $('#a-pos'), applyForm = $('#applyForm'), applyStatus = $('#applyStatus');
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+// Job descriptions are plain text: lines starting with "-" or "•" become bullet points,
+// short lines ending in ":" become small headings.
+function richText(t) {
+  let out = '', list = false;
+  String(t || '').split('\n').forEach(raw => {
+    const line = raw.trim();
+    const b = /^[-•*]\s+(.*)/.exec(line);
+    if (b) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + esc(b[1]) + '</li>'; return; }
+    if (list) { out += '</ul>'; list = false; }
+    if (!line) return;
+    out += (line.length < 70 && line.endsWith(':')) ? '<h4>' + esc(line.slice(0, -1)) + '</h4>' : '<p>' + esc(line) + '</p>';
+  });
+  return out + (list ? '</ul>' : '');
+}
+function emptyJobs(msg) {
+  jobList.innerHTML = `<div class="job-empty"><h3>No openings right now</h3><p>${msg || "We don't have any open roles at the moment, but we're always happy to hear from talented people. Send us a general application and we'll keep your CV on file."}</p><a class="btn btn-ghost" href="#apply">Send a general application</a></div>`;
+}
+function renderJobs(jobs) {
+  posSel.length = 0;
+  jobs.forEach(j => posSel.add(new Option(j.title, j.title)));
+  posSel.add(new Option('General application', 'General application'));
+  if (!jobs.length) return emptyJobs();
+  jobList.innerHTML = jobs.map((j, i) => {
+    const chips = [j.department, j.location, j.type, j.mode, j.experience, j.salary].filter(Boolean).map((c, k) => `<span${k === 0 ? ' class="hl"' : ''}>${esc(c)}</span>`).join('');
+    const meta = [j.posted && 'Posted ' + fmtDate(j.posted), j.closes && 'Apply by ' + fmtDate(j.closes)].filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('');
+    return `<article class="job" id="job-${esc(j.id)}"><div class="job-head"><div><h3>${esc(j.title)}</h3><div class="chips">${chips}</div>${j.summary ? `<p>${esc(j.summary)}</p>` : ''}</div>
+      <button class="btn btn-ghost job-toggle" type="button" aria-expanded="false" aria-controls="jb-${i}">View &amp; apply <span class="arr">→</span></button></div>
+      <div class="job-body" id="jb-${i}" hidden><div class="desc">${richText(j.description) || ''}</div><div class="job-meta">${meta}</div>
+      <a class="btn btn-primary" href="#apply" data-apply="${esc(j.title)}">Apply for this role <span class="arr">↗</span></a></div></article>`;
+  }).join('');
+  $$('.job-toggle', jobList).forEach(b => b.addEventListener('click', () => {
+    const job = b.closest('.job'), body = $('.job-body', job), open = body.hidden;
+    body.hidden = !open; job.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+  $$('[data-apply]', jobList).forEach(a => a.addEventListener('click', () => { posSel.value = a.dataset.apply; }));
+}
+async function loadJobs() {
+  if (!CAREERS_API) return emptyJobs();
+  try {
+    const r = await fetch(CAREERS_API + '?action=jobs', { cache: 'no-store' });
+    const j = await r.json();
+    if (!j.ok) throw Error(j.error);
+    renderJobs(j.jobs || []);
+  } catch (err) {
+    console.warn('Jobs not loaded:', err && err.message);
+    emptyJobs('We could not load our openings just now. Please refresh the page, or send a general application below.');
+  }
+}
+loadJobs();
+
+const MAX_FILE = 5 * 1024 * 1024;
+const fileOk = f => /\.(pdf|docx?)$/i.test(f.name);
+$$('.drop input', applyForm).forEach(inp => inp.addEventListener('change', () => {
+  const f = inp.files[0], drop = inp.closest('.drop'), small = $('small', drop);
+  drop.classList.toggle('has', !!f);
+  small.textContent = f ? f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB' : small.dataset.empty;
+}));
+const readFile = f => new Promise((res, rej) => {
+  const fr = new FileReader();
+  fr.onload = () => res({ name: f.name, data: String(fr.result).split(',')[1] || '' });
+  fr.onerror = () => rej(Error('Could not read ' + f.name));
+  fr.readAsDataURL(f);
+});
+const setApply = (msg, cls) => { applyStatus.className = 'full form-status' + (cls ? ' ' + cls : ''); applyStatus.innerHTML = msg; };
+applyForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!applyForm.checkValidity()) { applyForm.reportValidity(); setApply('Please complete the required fields marked *.', 'err'); return; }
+  const fd = new FormData(applyForm), cv = $('#a-cv').files[0], cover = $('#a-cover').files[0];
+  if (fd.get('website')) return; // spam trap
+  if (!cv && !cover) { setApply('Please attach your CV or your cover letter (or both).', 'err'); return; }
+  for (const f of [cv, cover].filter(Boolean)) {
+    if (!fileOk(f)) { setApply(esc(f.name) + ' is not a PDF or Word file.', 'err'); return; }
+    if (f.size > MAX_FILE) { setApply(esc(f.name) + ' is larger than 5 MB. Please attach a smaller file.', 'err'); return; }
+  }
+  if (!CAREERS_API) { setApply('Online applications are opening shortly. For now, please email your CV to <a href="mailto:' + TO + '" style="color:var(--teal)">' + TO + '</a>.', 'err'); return; }
+  const btn = $('button[type=submit]', applyForm); btn.disabled = true;
+  setApply('Uploading your application…');
+  try {
+    const payload = { action: 'apply', position: fd.get('position'), name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), location: fd.get('location'), link: fd.get('link'), message: fd.get('message') };
+    if (cv) payload.cv = await readFile(cv);
+    if (cover) payload.cover = await readFile(cover);
+    const r = await fetch(CAREERS_API, { method: 'POST', body: JSON.stringify(payload) });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) throw Error(j.error || 'send failed');
+    setApply('Thank you! Your application has been sent to the Eagan Tech hiring team. We will be in touch if your profile matches the role.', 'ok');
+    applyForm.reset();
+    $$('.drop input', applyForm).forEach(i => i.dispatchEvent(new Event('change')));
+  } catch (err) {
+    console.warn('Application not sent:', err && err.message);
+    const why = err && err.message && err.message !== 'Failed to fetch' ? ' (' + esc(String(err.message).slice(0, 160)) + ')' : '';
+    setApply('Sorry, we could not send your application just now' + why + '. Your entries have been kept. Please try again, or email your CV to <a href="mailto:' + TO + '" style="color:var(--teal)">' + TO + '</a>.', 'err');
   }
   btn.disabled = false;
 });
