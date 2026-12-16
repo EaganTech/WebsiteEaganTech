@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email signature – Eagan Tech</title></head>
+<body style="margin:0;padding:40px 24px;background:#f3f6f9;font-family:Arial,Helvetica,sans-serif;color:#1f2a37">
+<div style="max-width:640px;margin:0 auto">
+<p style="font-size:14px;color:#4a5a6b;margin:0 0 16px">Click <b>Copy signature</b>, then paste it into your email signature settings (Titan: Settings → Signature. Outlook: File → Options → Mail → Signatures).</p>
+<button id="copy" style="background:#28dfc2;border:0;border-radius:8px;padding:10px 18px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:20px">Copy signature</button> <span id="msg" style="font-size:13px;color:#0f8f7e"></span>
+<div id="sig" style="background:#fff;border:1px solid #dfe6ee;border-radius:10px;padding:24px">
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1f2a37;">
+  <tr>
+    <td valign="top" style="padding:2px 16px 0 0;border-right:2px solid #28dfc2;">
+      <a href="https://eagantech.in" style="text-decoration:none;"><img src="https://raw.githubusercontent.com/EaganTech/WebsiteEaganTech/main/assets/eagan-logo.png" width="56" height="56" alt="Eagan Tech" style="display:block;border:0;width:56px;height:56px;"></a>
+    </td>
+    <td valign="top" style="padding:0 0 0 16px;">
+      <div style="font-size:16px;line-height:20px;font-weight:bold;color:#0b1426;">Satya Selvan</div>
+      <div style="font-size:13px;line-height:18px;color:#0f8f7e;font-weight:bold;">Chairman</div>
+      <div style="font-size:13px;line-height:18px;color:#1f2a37;padding-bottom:8px;"><span style="font-weight:bold;letter-spacing:1px;">EAGAN TECH</span> Systems Pvt Ltd</div>
+      <div style="font-size:12px;line-height:18px;color:#4a5a6b;">
+        <span style="color:#0f8f7e;font-weight:bold;">M</span>&nbsp; <a href="tel:+919976878707" style="color:#4a5a6b;text-decoration:none;">+91 99768 78707</a><br>
+        <span style="color:#0f8f7e;font-weight:bold;">E</span>&nbsp; <a href="mailto:digital@eagantech.in" style="color:#4a5a6b;text-decoration:none;">digital@eagantech.in</a><br>
+        <span style="color:#0f8f7e;font-weight:bold;">W</span>&nbsp; <a href="https://eagantech.in" style="color:#4a5a6b;text-decoration:none;">eagantech.in</a><br>
+        <span style="color:#0f8f7e;font-weight:bold;">A</span>&nbsp; Namakkal, Tamil Nadu, India
+      </div>
+      <div style="font-size:11px;line-height:16px;color:#7a8a9b;font-style:italic;padding-top:6px;">Engineering technology. Empowering business.</div>
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+<script>
+document.getElementById('copy').onclick=async()=>{const el=document.getElementById('sig').firstElementChild,m=document.getElementById('msg');
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);m.textContent='Copied. Now paste it into your signature settings.';}
+catch{const r=document.createRange();r.selectNode(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');m.textContent='Copied.';}};
+</script>
+</body></html>
