@@ -1164,9 +1164,8 @@ $('#year').textContent = new Date().getFullYear();
 
 // ---------- FORM ----------
 // Enquiries are delivered by FormSubmit (formsubmit.co) to digital@eagantech.in.
-// The alias below stands for that address (it keeps the email out of the form endpoint).
 const TO = 'digital@eagantech.in';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/21e2d96d54b28ffe9761f340b5b81eb3';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
 const form = $('#enquiry'), status = $('#status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1185,7 +1184,7 @@ form.addEventListener('submit', async e => {
     status.textContent = 'Thank you! Your enquiry has been sent to Eagan Tech. We will get back to you shortly.'; form.reset();
   } catch (err) {
     console.warn('Enquiry not sent:', err && err.message);
-    const why = /activat/i.test(err && err.message) ? ' (the enquiry form is awaiting activation)' : '';
+    const why = err && err.message ? ' (' + String(err.message).replace(/[<>&]/g, '').slice(0, 160) + ')' : '';
     status.innerHTML = 'Sorry, we could not send your enquiry just now' + why + '. Your entries have been kept. Please try again, or email <a href="mailto:' + TO + '" style="color:var(--teal)">' + TO + '</a>.';
   }
   btn.disabled = false;
