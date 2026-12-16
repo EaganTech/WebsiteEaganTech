@@ -1163,9 +1163,11 @@ route(true);
 $('#year').textContent = new Date().getFullYear();
 
 // ---------- FORM ----------
-// Enquiries are delivered by FormSubmit (formsubmit.co) to digital@eagantech.in.
+// Enquiries are delivered by Web3Forms (web3forms.com) to digital@eagantech.in.
+// The access key is public by design: it can only send to that inbox.
 const TO = 'digital@eagantech.in';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const FORM_KEY = '298dee73-3652-482b-bb62-657d4cefc34d';
 const form = $('#enquiry'), status = $('#status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -1177,7 +1179,7 @@ form.addEventListener('submit', async e => {
   const subject = 'Project enquiry: ' + (data.service || 'General') + ' — ' + data.name;
   status.textContent = 'Sending your enquiry…';
   try {
-    const payload = { Name: data.name, Email: data.email, 'Phone / WhatsApp': data.phone || '-', Company: data.company || '-', 'Interested in': data.service || '-', 'Country / region': data.country || '-', Budget: [data.currency, data.budget].filter(Boolean).join(' ') || '-', Timeline: data.timeline || '-', 'Project details': data.message, _subject: subject, _replyto: data.email, _template: 'table', _captcha: 'false' };
+    const payload = { Name: data.name, Email: data.email, 'Phone / WhatsApp': data.phone || '-', Company: data.company || '-', 'Interested in': data.service || '-', 'Country / region': data.country || '-', Budget: [data.currency, data.budget].filter(Boolean).join(' ') || '-', Timeline: data.timeline || '-', 'Project details': data.message, access_key: FORM_KEY, subject, from_name: 'Eagan Tech website', replyto: data.email };
     const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== 'true') throw Error(j.message || 'send failed');
